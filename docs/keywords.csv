@@ -1,0 +1,93 @@
+tier,segment,category,keyword,query_template,name_filter,status
+1,jasa_bordir,core,bordir,bordir {kota},contains: bordir,active
+1,jasa_bordir,core,bordir komputer,bordir komputer {kota},contains: bordir,active
+1,jasa_bordir,core,jasa bordir,jasa bordir {kota},contains: bordir,active
+1,jasa_bordir,core,jasa bordir komputer,jasa bordir komputer {kota},contains: bordir,active
+1,jasa_bordir,core,bordir manual,bordir manual {kota},contains: bordir,active
+1,jasa_bordir,core,bordir mesin,bordir mesin {kota},contains: bordir,active
+1,jasa_bordir,core,tukang bordir,tukang bordir {kota},contains: bordir,active
+1,jasa_bordir,core,tempat bordir,tempat bordir {kota},contains: bordir,active
+1,jasa_bordir,core,usaha bordir,usaha bordir {kota},contains: bordir,active
+1,jasa_bordir,core,rumah bordir,rumah bordir {kota},contains: bordir,active
+1,jasa_bordir,core,sentra bordir,sentra bordir {kota},contains: bordir,active
+1,jasa_bordir,core,bordir terdekat,bordir terdekat {kota},contains: bordir,active
+1,jasa_bordir,core,bordir satuan,bordir satuan {kota},contains: bordir,active
+1,jasa_bordir,core,bordir custom,bordir custom {kota},contains: bordir,active
+1,jasa_bordir,core,bordir express,bordir express {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir logo,bordir logo {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir logo perusahaan,bordir logo perusahaan {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir nama,bordir nama {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir nama dada,bordir nama dada {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir emblem,bordir emblem {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir patch,bordir patch {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir badge,bordir badge {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir bet,bordir bet {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir atribut,bordir atribut {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir atribut sekolah,bordir atribut sekolah {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir bendera,bordir bendera {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir timbul,bordir timbul {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir 3d,bordir 3d {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir puff,bordir puff {kota},contains: bordir,active
+2,jasa_bordir,layanan,bordir aplikasi,bordir aplikasi {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir seragam,bordir seragam {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir kaos,bordir kaos {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir kaos polo,bordir kaos polo {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir kemeja,bordir kemeja {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir jaket,bordir jaket {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir topi,bordir topi {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir tas,bordir tas {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir handuk,bordir handuk {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir mukena,bordir mukena {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir hijab,bordir hijab {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir kerudung,bordir kerudung {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir baju,bordir baju {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir pakaian,bordir pakaian {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir rompi,bordir rompi {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir apron,bordir apron {kota},contains: bordir,active
+2,jasa_bordir,produk,bordir selempang,bordir selempang {kota},contains: bordir,active
+2,jasa_bordir,english,embroidery,embroidery {kota},contains: bordir OR embroidery,active
+2,jasa_bordir,english,computer embroidery,computer embroidery {kota},contains: bordir OR embroidery,active
+2,jasa_bordir,english,embroidery service,embroidery service {kota},contains: bordir OR embroidery,active
+2,jasa_bordir,english,custom embroidery,custom embroidery {kota},contains: bordir OR embroidery,active
+2,jasa_bordir,english,logo embroidery,logo embroidery {kota},contains: bordir OR embroidery,active
+2,jasa_bordir,english,patch embroidery,patch embroidery {kota},contains: bordir OR embroidery,active
+3,adjacent,konveksi_sablon,konveksi bordir,konveksi bordir {kota},review manually,active
+3,adjacent,konveksi_sablon,sablon bordir,sablon bordir {kota},review manually,active
+3,adjacent,konveksi_sablon,sablon dan bordir,sablon dan bordir {kota},review manually,active
+3,adjacent,konveksi_sablon,konveksi seragam,konveksi seragam {kota},review manually,active
+3,adjacent,konveksi_sablon,jasa konveksi,jasa konveksi {kota},review manually,active
+3,adjacent,konveksi_sablon,toko seragam,toko seragam {kota},review manually,active
+3,adjacent,konveksi_sablon,atribut sekolah,atribut sekolah {kota},review manually,active
+3,supplier,mesin_bahan,mesin bordir,mesin bordir {kota},separate segment,active
+3,supplier,mesin_bahan,jual mesin bordir,jual mesin bordir {kota},separate segment,active
+3,supplier,mesin_bahan,mesin bordir komputer,mesin bordir komputer {kota},separate segment,active
+3,supplier,mesin_bahan,benang bordir,benang bordir {kota},separate segment,active
+3,supplier,mesin_bahan,sparepart mesin bordir,sparepart mesin bordir {kota},separate segment,active
+3,supplier,mesin_bahan,toko mesin jahit bordir,toko mesin jahit bordir {kota},separate segment,active
+0,exclude,negative,kursus bordir,,exclude,negative
+0,exclude,negative,belajar bordir,,exclude,negative
+0,exclude,negative,tutorial bordir,,exclude,negative
+0,exclude,negative,pola bordir,,exclude,negative
+0,exclude,negative,desain bordir gratis,,exclude,negative
+0,exclude,negative,lowongan bordir,,exclude,negative
+0,exclude,negative,loker bordir,,exclude,negative
+1A,tni_atribut,papan_nama_tni,bordir papan nama,bordir papan nama {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,papan nama TNI,papan nama TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir papan nama TNI,bordir papan nama TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir atribut TNI,bordir atribut TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,atribut TNI,atribut TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir PDL,bordir PDL {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,papan nama PDL,papan nama PDL {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir nama TNI,bordir nama TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,atribut militer,atribut militer {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir atribut militer,bordir atribut militer {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,toko atribut TNI,toko atribut TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,perlengkapan TNI,perlengkapan TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir brevet,bordir brevet {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir pangkat,bordir pangkat {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir logo satuan,bordir logo satuan {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,name tag TNI,name tag TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir sage green,bordir sage green {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,atribut PDL TNI,atribut PDL TNI {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,bordir atribut Polri,bordir atribut Polri {kota},contains: bordir OR atribut,active_priority
+1A,tni_atribut,papan_nama_tni,atribut TNI Polri,atribut TNI Polri {kota},contains: bordir OR atribut,active_priority
