@@ -54,6 +54,7 @@
   <input id="password" type="password" placeholder="Password" autocomplete="current-password">
   <div class="err" id="loginErr"></div>
   <button class="primary" id="loginBtn">Login</button>
+  <button id="signupBtn" style="margin-top:8px">Daftar akun baru</button>
 </div>
 
 <div id="app" class="hidden">
@@ -112,6 +113,13 @@ $("loginBtn").onclick=async()=>{
   const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
   if(error){ $("loginErr").textContent="Login gagal: "+error.message; return; }
   me=data.user; showApp();
+};
+$("signupBtn").onclick=async()=>{
+  $("loginErr").textContent="";
+  const {data,error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value});
+  if(error){ $("loginErr").textContent="Daftar gagal: "+error.message; return; }
+  if(data.session){ me=data.user; showApp(); }
+  else $("loginErr").textContent="Akun dibuat. Minta admin mengaktifkan, lalu login.";
 };
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
 $("logoutBtn").onclick=async()=>{ await sb.auth.signOut(); location.reload(); };
