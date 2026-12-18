@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Bordir — Lead Atribut TNI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{--sage:#7d8f69;--sage-dark:#5c6e4c;--bg:#f4f6f1;--card:#fff;--ink:#22301c;--muted:#6b7a63;--line:#dde5d5}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--sage-dark);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:19px;margin:0} header .sub{opacity:.85;font-size:13px}
+  header .spacer{flex:1} button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px}
+  button.primary{background:var(--sage);color:#fff;border-color:var(--sage)} button.primary:hover{background:var(--sage-dark)}
+  button.wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:600}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{font-size:24px;display:block} .stat span{color:var(--muted);font-size:13px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filters input,.filters select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+  .filters input{flex:1;min-width:180px}
+  #map{height:340px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;z-index:0}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef2e8;color:var(--sage-dark)} tr:hover td{background:#f7faf3}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .b-tni{background:#e3ecd9;color:var(--sage-dark)} .b-umum{background:#eee;color:#666}
+  .st-belum_dihubungi{background:#e8e8e8;color:#555}.st-sudah_dihubungi{background:#dbeafe;color:#1d4ed8}
+  .st-follow_up{background:#fef3c7;color:#92400e}.st-prospek{background:#d1fae5;color:#065f46}
+  .st-closing{background:#065f46;color:#fff}.st-tidak_tertarik{background:#fee2e2;color:#991b1b}
+  .st-nomor_tidak_aktif{background:#111827;color:#fff}
+  #login{max-width:380px;margin:10vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+  #login h2{margin:0 0 6px} #login p{color:var(--muted);font-size:14px}
+  #login input{width:100%;padding:10px;margin:6px 0;border:1px solid var(--line);border-radius:8px}
+  #login button{width:100%;padding:11px;margin-top:8px}
+  .err{color:#b91c1c;font-size:13px;min-height:18px}
+  #drawer{position:fixed;top:0;right:-440px;width:min(430px,94vw);height:100%;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.15);transition:right .25s;z-index:50;overflow:auto;padding:20px}
+  #drawer.open{right:0} #drawer h3{margin:0 28px 4px 0;font-size:18px}
+  #drawer .muted{color:var(--muted);font-size:13px} #drawer label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
+  #drawer select,#drawer input,#drawer textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+  #drawer .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .log{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+  .hidden{display:none} .close{position:absolute;top:14px;right:14px}
+  @media(max-width:760px){.hide-m{display:none} #map{height:260px}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h2>CRM Bordir</h2>
+  <p>Login tim untuk mengelola lead bordir &amp; atribut TNI.</p>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="err" id="loginErr"></div>
+  <button class="primary" id="loginBtn">Login</button>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>CRM Bordir</h1><span class="sub">Bahan papan nama sage green ripstop</span>
+    <div class="spacer"></div>
+    <span id="who" class="sub"></span>
+    <button id="logoutBtn">Logout</button>
+  </header>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <input id="q" placeholder="Cari nama bisnis / kota...">
+      <select id="fSegment"><option value="">Semua segmen</option><option value="tni_atribut">Atribut TNI</option><option value="jasa_bordir">Jasa bordir umum</option></select>
+      <select id="fStatus"><option value="">Semua status</option></select>
+      <select id="fCity"><option value="">Semua kota</option></select>
+      <label style="align-self:center;font-size:14px"><input type="checkbox" id="fWa"> Ada WhatsApp</label>
+      <label style="align-self:center;font-size:14px"><input type="checkbox" id="fMine"> Lead saya</label>
+    </div>
+    <div id="map"></div>
+    <div id="count" style="color:var(--muted);font-size:13px;margin-bottom:8px"></div>
+    <table>
+      <thead><tr><th>Prioritas</th><th>Bisnis</th><th class="hide-m">Kota</th><th>Status</th><th class="hide-m">Penanggung jawab</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<aside id="drawer">
+  <button class="close" id="drawerClose">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabase.createClient(CRM_CONFIG.supabaseUrl, CRM_CONFIG.supabasePublishableKey);
+const STATUSES = {
+  belum_dihubungi:"Belum dihubungi", sudah_dihubungi:"Sudah dihubungi", follow_up:"Follow-up",
+  prospek:"Prospek", closing:"Closing", tidak_tertarik:"Tidak tertarik", nomor_tidak_aktif:"Nomor tidak aktif"
+};
+const COLORS = {belum_dihubungi:"#9ca3af",sudah_dihubungi:"#3b82f6",follow_up:"#f59e0b",prospek:"#10b981",closing:"#065f46",tidak_tertarik:"#ef4444",nomor_tidak_aktif:"#111827"};
+let me=null, businesses=[], profiles={}, map=null, markers=[], current=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+Object.entries(STATUSES).forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;$("fStatus").appendChild(o);});
+
+async function init(){
+  const {data:{session}} = await sb.auth.getSession();
+  if(session){ me=session.user; showApp(); }
+}
+$("loginBtn").onclick=async()=>{
+  $("loginErr").textContent="";
+  const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error){ $("loginErr").textContent="Login gagal: "+error.message; return; }
+  me=data.user; showApp();
+};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").onclick=async()=>{ await sb.auth.signOut(); location.reload(); };
+
+async function showApp(){
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("who").textContent=me.email;
+  const {data:profs}=await sb.from("profiles").select("*");
+  (profs||[]).forEach(p=>profiles[p.id]=p.name||p.id.slice(0,8));
+  let all=[], from=0;
+  while(true){
+    const {data,error}=await sb.from("businesses").select("*").order("priority_score",{ascending:false}).range(from,from+999);
+    if(error){ alert("Gagal memuat data: "+error.message); break; }
+    all=all.concat(data||[]); if(!data||data.length<1000) break; from+=1000;
+  }
+  businesses=all;
+  const cities=[...new Set(businesses.map(b=>b.city).filter(Boolean))].sort();
+  cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("fCity").appendChild(o);});
+  initMap(); render();
+}
+function initMap(){
+  map=L.map("map").setView([-2.5,118],5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+}
+function filtered(){
+  const q=$("q").value.toLowerCase();
+  return businesses.filter(b=>
+    (!q || (b.name+" "+(b.city||"")).toLowerCase().includes(q)) &&
+    (!$("fSegment").value || b.segment===$("fSegment").value) &&
+    (!$("fStatus").value || b.status===$("fStatus").value) &&
+    (!$("fCity").value || b.city===$("fCity").value) &&
+    (!$("fWa").checked || b.whatsapp_link) &&
+    (!$("fMine").checked || b.assigned_to===me.id)
+  );
+}
+function render(){
+  const list=filtered();
+  const byStatus=s=>businesses.filter(b=>b.status===s).length;
+  $("stats").innerHTML=[
+    [businesses.length,"Total lead"],
+    [businesses.filter(b=>b.segment==="tni_atribut").length,"Atribut TNI"],
+    [businesses.filter(b=>b.whatsapp_link).length,"Ada WhatsApp"],
+    [byStatus("prospek"),"Prospek"],[byStatus("closing"),"Closing"],[byStatus("belum_dihubungi"),"Belum dihubungi"]
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("count").textContent=`Menampilkan ${list.length} dari ${businesses.length} bisnis`;
+  $("rows").innerHTML=list.slice(0,300).map(b=>`<tr>
+    <td><b>${b.priority_score??0}</b></td>
+    <td><a href="#" onclick="openDetail('${b.id}');return false">${esc(b.name)}</a>
+      <span class="badge ${b.segment==="tni_atribut"?"b-tni":"b-umum"}">${b.segment==="tni_atribut"?"Atribut TNI":"Bordir umum"}</span>
+      <div style="color:var(--muted);font-size:12px">${esc(b.address||"")}</div></td>
+    <td class="hide-m">${esc(b.city||"-")}</td>
+    <td><span class="badge st-${b.status}">${STATUSES[b.status]||b.status}</span></td>
+    <td class="hide-m">${esc(profiles[b.assigned_to]||"-")}</td>
+    <td>${b.whatsapp_link?`<a href="${b.whatsapp_link}" target="_blank"><button class="wa">WhatsApp</button></a>`:""}</td>
+  </tr>`).join("");
+  markers.forEach(m=>map.removeLayer(m)); markers=[];
+  list.filter(b=>b.latitude&&b.longitude).slice(0,500).forEach(b=>{
+    const m=L.circleMarker([b.latitude,b.longitude],{radius:6,color:COLORS[b.status]||"#999",fillOpacity:.8})
+      .addTo(map).bindPopup(`<b>${esc(b.name)}</b><br>${esc(b.city||"")}<br>${STATUSES[b.status]||""}`);
+    m.on("click",()=>openDetail(b.id)); markers.push(m);
+  });
+}
+["q","fSegment","fStatus","fCity","fWa","fMine"].forEach(id=>$(id).addEventListener("input",render));
+
+function hoursText(h){
+  if(!h||!h.length) return "-";
+  const days={MONDAY:"Senin",TUESDAY:"Selasa",WEDNESDAY:"Rabu",THURSDAY:"Kamis",FRIDAY:"Jumat",SATURDAY:"Sabtu",SUNDAY:"Minggu"};
+  const fmt=t=>t? t.slice(0,2)+":"+t.slice(2) : "";
+  return h.map(x=>`${days[x.day_of_week]||x.day_of_week} ${fmt(x.open_time)}${x.close_time?"–"+fmt(x.close_time):""}`).join(", ");
+}
+async function openDetail(id){
+  current=businesses.find(b=>b.id===id); if(!current) return;
+  const b=current;
+  const {data:logs}=await sb.from("call_logs").select("*").eq("business_id",id).order("created_at",{ascending:false});
+  $("drawerBody").innerHTML=`
+    <h3>${esc(b.name)}</h3>
+    <div class="muted">${esc(b.address||"")} ${esc(b.city||"")} ${esc(b.province||"")} ${esc(b.postal_code||"")}</div>
+    <div class="muted" style="margin-top:6px">Telepon: ${esc(b.phone_raw||"-")} · Rating: ${b.rating??"-"} (${b.review_count||0} review)</div>
+    <div class="muted">Jam buka: ${esc(hoursText(b.opening_hours))}</div>
+    <div class="row">
+      ${b.whatsapp_link?`<a href="${b.whatsapp_link}" target="_blank"><button class="wa">Chat WhatsApp</button></a>`:""}
+      ${b.maps_url?`<a href="${b.maps_url}" target="_blank"><button>Buka Maps</button></a>`:""}
+      ${b.website?`<a href="${esc(b.website)}" target="_blank"><button>Website</button></a>`:""}
+      ${b.instagram?`<a href="${esc(b.instagram)}" target="_blank"><button>Instagram</button></a>`:""}
+      ${b.facebook?`<a href="${esc(b.facebook)}" target="_blank"><button>Facebook</button></a>`:""}
+    </div>
+    <label>Status prospek</label>
+    <select id="dStatus">${Object.entries(STATUSES).map(([v,l])=>`<option value="${v}" ${b.status===v?"selected":""}>${l}</option>`).join("")}</select>
+    <label>Penanggung jawab</label>
+    <select id="dAssign"><option value="">— belum dibagi —</option>
+      ${Object.entries(profiles).map(([pid,n])=>`<option value="${pid}" ${b.assigned_to===pid?"selected":""}>${esc(n)}</option>`).join("")}</select>
+    <label>Follow-up berikutnya</label>
+    <input type="date" id="dFollow" value="${b.next_follow_up||""}">
+    <label>Catatan</label>
+    <textarea id="dNotes" rows="3">${esc(b.notes||"")}</textarea>
+    <div class="row"><button class="primary" id="dSave">Simpan</button>
+    <button id="dMine">Ambil lead ini</button></div>
+    <label>Hasil kontak baru</label>
+    <select id="dResult"><option value="dihubungi">Sudah dihubungi</option><option value="prospek">Prospek</option>
+      <option value="follow_up">Minta follow-up</option><option value="tidak_tertarik">Tidak tertarik</option>
+      <option value="nomor_tidak_aktif">Nomor tidak aktif</option><option value="closing">Closing</option></select>
+    <textarea id="dLogNotes" rows="2" placeholder="Catatan hasil kontak..."></textarea>
+    <div class="row"><button class="primary" id="dLog">Catat kontak</button></div>
+    <label>Riwayat kontak</label>
+    <div>${(logs||[]).map(l=>`<div class="log"><b>${esc(l.result||"")}</b> · ${new Date(l.created_at).toLocaleString("id-ID")} · ${esc(profiles[l.user_id]||"")}<br>${esc(l.notes||"")}</div>`).join("")||'<div class="muted">Belum ada riwayat.</div>'}</div>`;
+  $("drawer").classList.add("open");
+  $("dSave").onclick=async()=>{
+    const upd={status:$("dStatus").value,assigned_to:$("dAssign").value||null,
+      next_follow_up:$("dFollow").value||null,notes:$("dNotes").value};
+    const {error}=await sb.from("businesses").update(upd).eq("id",b.id);
+    if(error){alert(error.message);return;}
+    Object.assign(b,upd); render(); alert("Tersimpan.");
+  };
+  $("dMine").onclick=async()=>{
+    const {error}=await sb.from("businesses").update({assigned_to:me.id}).eq("id",b.id);
+    if(error){alert(error.message);return;}
+    b.assigned_to=me.id; render(); openDetail(b.id);
+  };
+  $("dLog").onclick=async()=>{
+    const result=$("dResult").value;
+    const {error}=await sb.from("call_logs").insert({business_id:b.id,user_id:me.id,result,notes:$("dLogNotes").value});
+    if(error){alert(error.message);return;}
+    const statusMap={dihubungi:"sudah_dihubungi",prospek:"prospek",follow_up:"follow_up",tidak_tertarik:"tidak_tertarik",nomor_tidak_aktif:"nomor_tidak_aktif",closing:"closing"};
+    await sb.from("businesses").update({status:statusMap[result],assigned_to:b.assigned_to||me.id}).eq("id",b.id);
+    b.status=statusMap[result]; if(!b.assigned_to)b.assigned_to=me.id;
+    render(); openDetail(b.id);
+  };
+}
+$("drawerClose").onclick=()=>$("drawer").classList.remove("open");
+init();
+</script>
+</body>
+</html>
